@@ -3,7 +3,6 @@ import Cord from "./Cord";
 import Hero from "./Hero";
 import Doors from "./Doors";
 import Story from "./Story";
-import Holo from "./Holo";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import BackToTop from "@/components/site/BackToTop";
@@ -27,7 +26,6 @@ export default function HomePage({ initial = "home" }: { initial?: "home" | "wor
       <Footer />
       <BackToTop />
       <NavMenu />
-      <Holo />
       <RequestModal />
       <SiteRuntime />
     </>

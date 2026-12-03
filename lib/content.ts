@@ -122,11 +122,3 @@ export const FOOTER = {
   body: "I'm looking for SDE roles in backend, distributed systems and full-stack engineering. Tell me what you're building and I'll get back to you within a day.",
   credit: { label: "Design inspired by Rishi Thakor", href: "https://therishithakor.com" },
 };
-
-/** skill bars on the ability card */
-export const ABILITIES = [
-  { label: "Web Development", value: 90 },
-  { label: "App Development", value: 80 },
-  { label: "Open Source", value: 75 },
-  { label: "DevOps", value: 85 },
-];

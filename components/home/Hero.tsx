@@ -33,7 +33,6 @@ export default function Hero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img id="figBase" src="/img/portrait-bw.webp" alt="" width={801} height={1033} decoding="async" fetchPriority="high" aria-hidden="true" />
           <canvas id="figCanvas" aria-hidden="true"></canvas>
-          <button className="fig__card" id="holoOpen" aria-haspopup="dialog" aria-controls="holo">My ability card</button>
         </div>
       </div>
 

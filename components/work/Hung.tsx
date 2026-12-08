@@ -55,8 +55,9 @@ export default function Hung({ worlds }: { worlds: World[] }) {
     // every print hangs at the same height; each line is as tall (in scroll) as it is long
     const layout = () => {
       const vh = innerHeight - navH(), mob = innerWidth < 768, pad = Math.min(8, Math.max(5, innerWidth * .005));
+      // one print size for every line: the largest that fits under the tallest heading, so a longer description never shrinks one project's cards
+      const ph = Math.min(...W.map(w => Math.max(150, Math.min(vh - w.head.offsetHeight - (mob ? 110 : 150), mob ? 420 : 560))));
       W.forEach(w => {
-        const ph = Math.max(150, Math.min(vh - w.head.offsetHeight - (mob ? 110 : 150), mob ? 420 : 560));
         w.el.style.setProperty("--ph", ph + "px");
         const ah = ph - pad * 2;
         w.prints.forEach(p => { p.art.style.setProperty("--aw", (ah * AR).toFixed(1) + "px"); p.art.style.setProperty("--k", (ah / PH).toFixed(5)); });

@@ -223,7 +223,7 @@ const opensource: HungPage = {
   worlds: [
     {
       k: "jenkins", name: "Jenkins", label: "Jenkins", kicker: "Pull requests · Jenkins projects",
-      desc: "Twenty-six pull requests merged into Jenkins projects, each after maintainer review. In Jenkins core, the directory browser's breadcrumbs now show a job's display name, and Build Now no longer says “Build Scheduled” when a disabled multibranch project rejects the build. Eighteen went into the official Helm chart: capabilities no longer land in the pod securityContext (a bug open since 2022 that made Helm 4 reject the chart), Jenkins can verify a Kubernetes API server signed by a private CA, additional clouds keep their own agents and values, and agent, container, NetworkPolicy, HTTPRoute and BackendConfig settings now render correctly. Six more went into the Configuration as Code, Pipeline Graph View and Lockable Resources plugins.",
+      desc: "Twenty-six pull requests merged across Jenkins core, the official Helm chart and three plugins. Highlights: display names in breadcrumbs, no false “Build Scheduled”, a fix for a Helm 4 bug open since 2022, and private-CA checks for the Kubernetes API.",
       tags: ["Java", "Jelly", "JavaScript", "Helm", "Kubernetes"], bg: "#1A1818", fg: "#E8E4E0", acc: "#C4B0B0",
       items: [
         { key: "j0", title: "Jenkins", poster: { t: "cover", repo: "jenkinsci", name: "Jenkins", lang: "Jelly · JavaScript · Helm", big: "26", bigLabel: "pull requests merged", lines: ["Reviewed by five Jenkins maintainers", "Core · Helm chart · three plugins"] } },
@@ -246,7 +246,7 @@ const opensource: HungPage = {
     },
     {
       k: "riscv", name: "RISC-V", em: "Unified DB", label: "RISC-V Unified DB", kicker: "Pull requests · RISC-V ISA spec",
-      desc: "Eight pull requests merged into the RISC-V Unified Database, the machine-readable RISC-V specification that docs and tools are generated from. They cover the debug and trap CSRs (dcsr, xepc, mtvec and stvec), how MRET and SRET read their return address, the mcyclecfg and minstretcfg inhibit bits on RV32, the stateen1-3 bit names, the j pseudoinstruction in jal.yaml, the removal of the Ssube, Ssu32xl and Sstvecv extensions, and Zibi updated to version 1.0.",
+      desc: "Eight pull requests merged into the RISC-V Unified Database, the machine-readable spec behind RISC-V docs and tools. They fix debug, trap and counter CSRs, xRET return addresses, the j pseudoinstruction and stateen bit names, and update Zibi to 1.0.",
       tags: ["RISC-V ISA", "YAML & IDL", "Ruby"], bg: "#EFE5CB", fg: "#1B2150", acc: "#2B3A8C",
       items: [
         { key: "r0", title: "RISC-V Unified DB", poster: { t: "cover", repo: R, name: "RISC-V", em: "Unified DB", lang: "YAML · IDL · Ruby", big: "8", bigLabel: "pull requests merged", lines: ["The RISC-V spec as data, for docs and tools", "Debug, trap and counter CSRs · extensions"] } },

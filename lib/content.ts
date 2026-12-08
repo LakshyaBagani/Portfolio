@@ -95,17 +95,10 @@ export const STORY: Chapter[] = [
     ],
   },
   {
-    y: "2024", when: "Jul 2024 — Jul 2027", title: "BSc, Computer Science", org: "BITS Pilani · Dual degree",
+    y: "2024", when: "Jul 2024 — Jul 2028", title: "Bachelor's in Computer Science", org: "BITS Pilani",
     points: [
-      "The second half of a dual degree: computer science fundamentals alongside the Scaler programme.",
+      "Where it all started: code in the classroom, and real products on the side, like EliteDocs, a doctor consultation platform with WebRTC video calls and live chat.",
       "Open source on the side: fixes merged into Jenkins and the RISC-V specification database, and merge requests to GNU Mailman's Postorius.",
-    ],
-  },
-  {
-    y: "2024", when: "Jul 2024 — Jul 2028", title: "BSc, Computer Science", org: "Scaler School of Technology, Bengaluru",
-    points: [
-      "Where it all started: code in the classroom and real products on the side.",
-      "Built EliteDocs, a doctor consultation platform with JWT auth, WebRTC video calls, live chat and digital prescriptions.",
     ],
   },
 ];

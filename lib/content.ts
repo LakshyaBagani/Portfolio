@@ -43,7 +43,7 @@ export const DOORS: Door[] = [
   {
     slug: "open-source", nav: "Open Source", plate: "Open Source", title: "Open Source",
     color: "#7a8670", colorDk: "#66705d", tagline: "Patches merged upstream",
-    points: ["RISC-V Unified DB (ISA spec)", "Jenkins", "GNU Mailman · Postorius (Django)", "Reviewed by project maintainers", "Following project conventions"],
+    points: ["Jenkins", "RISC-V (ISA spec & tools)", "GNU Mailman · Postorius (Django)", "Reviewed by project maintainers", "Following project conventions"],
   },
   {
     slug: "devops", nav: "DevOps", plate: "DevOps", title: "DevOps",
@@ -98,7 +98,7 @@ export const STORY: Chapter[] = [
     y: "2024", when: "Jul 2024 — Jul 2028", title: "Bachelor's in Computer Science", org: "BITS Pilani",
     points: [
       "Where it all started: code in the classroom, and real products on the side, like EliteDocs, a doctor consultation platform with WebRTC video calls and live chat.",
-      "Open source on the side: fixes merged into Jenkins and the RISC-V specification database, and merge requests to GNU Mailman's Postorius.",
+      "Open source on the side: fixes merged into Jenkins and across RISC-V International's spec and tools, and merge requests to GNU Mailman's Postorius.",
     ],
   },
 ];

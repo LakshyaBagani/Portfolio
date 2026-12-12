@@ -91,17 +91,18 @@ export function markReady() {
 const modeListeners: ((m: "light" | "dark") => void)[] = [];
 export const getMode = (): "light" | "dark" => (document.documentElement.dataset.mode === "dark" ? "dark" : "light");
 export const onMode = (fn: (m: "light" | "dark") => void) => { modeListeners.push(fn); return () => { const i = modeListeners.indexOf(fn); if (i >= 0) modeListeners.splice(i, 1); }; };
-export function setMode(m: "light" | "dark", animate = true) {
+/** save is true only for the visitor's own toggle, so the dark default holds for anyone who never picked */
+export function setMode(m: "light" | "dark", animate = true, save = false) {
   const d: any = document;
-  if (animate && !reduced && d.startViewTransition) { d.startViewTransition(() => setMode(m, false)); return; }
+  if (animate && !reduced && d.startViewTransition) { d.startViewTransition(() => setMode(m, false, save)); return; }
   const r = document.documentElement;
   if (m === "dark") r.dataset.mode = "dark"; else delete r.dataset.mode;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", m === "dark" ? "#1A1818" : "#EEEAE6");
   $("#cordHit")?.setAttribute("aria-checked", String(m === "dark"));
-  try { localStorage.setItem(SITE.modeKey, m); } catch {}
+  if (save) try { localStorage.setItem(SITE.modeKey, m); } catch {}
   modeListeners.forEach(f => f(m));
 }
-export const toggleMode = () => setMode(getMode() === "dark" ? "light" : "dark");
+export const toggleMode = () => setMode(getMode() === "dark" ? "light" : "dark", true, true);
 
 /* ---------- overlays ---------- */
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';

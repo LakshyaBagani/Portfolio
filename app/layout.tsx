@@ -40,11 +40,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#EEEAE6",
+  themeColor: "#1A1818",
 };
 
-// runs before the first paint: restore dark mode, and ease off the heaviest effects on modest devices
-const EARLY = `try{if(localStorage.getItem('lb-mode')==='dark'){document.documentElement.dataset.mode='dark'}}catch(e){}
+// runs before the first paint: dark by default unless the visitor picked light, and ease off the heaviest effects on modest devices
+const EARLY = `(function(){var l=false;try{l=localStorage.getItem('lb-theme')==='light'}catch(e){}if(!l)document.documentElement.dataset.mode='dark'})();
 (function(){var n=navigator,m=n.deviceMemory||8,c=n.hardwareConcurrency||8,s=n.connection&&n.connection.saveData;if(m<=2||c<=2||s)document.documentElement.classList.add('lite');})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

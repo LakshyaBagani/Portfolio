@@ -11,7 +11,7 @@ export const SITE = {
   phone: "+91 7898229856",
   location: "Bengaluru, India",
   tz: "Asia/Kolkata",
-  modeKey: "lb-mode",
+  modeKey: "lb-theme", // only an explicit pick of the cord is saved here; no value means the dark default
   github: "https://github.com/LakshyaBagani",
   linkedin: "https://www.linkedin.com/in/lakshya-bagani-95741b326",
   eyebrow: "Software Engineer",

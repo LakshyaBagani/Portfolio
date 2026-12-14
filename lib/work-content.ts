@@ -223,10 +223,10 @@ const opensource: HungPage = {
   worlds: [
     {
       k: "jenkins", name: "Jenkins", label: "Jenkins", kicker: "Pull requests · Jenkins projects",
-      desc: "Thirty-six pull requests merged across Jenkins core, the official Helm chart and three plugins. Highlights: display names in breadcrumbs, no false “Build Scheduled”, a fix for a Helm 4 bug open since 2022, and private-CA checks for the Kubernetes API.",
+      desc: "Fifty-two pull requests merged across Jenkins core, the Helm chart, three plugins and the project's infrastructure. Highlights: display names in breadcrumbs, no false “Build Scheduled”, a fix for a Helm 4 bug open since 2022, and private-CA checks for the Kubernetes API.",
       tags: ["Java", "Jelly", "JavaScript", "Helm", "Kubernetes"], bg: "#1A1818", fg: "#E8E4E0", acc: "#C4B0B0",
       items: [
-        { key: "j0", title: "Jenkins", poster: { t: "cover", repo: "jenkinsci", name: "Jenkins", lang: "Jelly · JavaScript · Helm", big: "36", bigLabel: "pull requests merged", lines: ["Reviewed by five Jenkins maintainers", "Core · Helm chart · three plugins"] } },
+        { key: "j0", title: "Jenkins", poster: { t: "cover", repo: "jenkinsci", name: "Jenkins", lang: "Jelly · JavaScript · Helm", big: "52", bigLabel: "pull requests merged", lines: ["Reviewed by five Jenkins maintainers", "Core · Helm chart · plugins · infra"] } },
         { key: "j1", title: "#25924: display names in breadcrumbs", poster: { t: "pr", host: "github", repo: J, no: "#25924", title: "Use display name in directory browser breadcrumbs", label: "web-ui", tag: "Fixes #16765", by: "MarkEWaite", commits: 4, files: 1, file: "core/src/main/resources/hudson/model/DirectoryBrowserSupport/dir.jelly", foot: "Approved by mawinter69, timja and MarkEWaite",
           diff: [["@", "@@ -34,7 +34,9 @@ THE SOFTWARE."], [" ", "<!-- parent path -->"], [" ", "  <div class=\"parentPath\">"], [" ", "    <form>"], ["-", "      <a href=\"${topPath}\">${it.owner.name}</a> /"], ["+", "      <a href=\"${topPath}\">"], ["+", "        ${it.owner.displayName}"], ["+", "      </a> /"], [" ", "      <j:forEach var=\"p\" items=\"${parentPath}\">"], [" ", "        <a href=\"${p.href}\">${p.title}</a>"], [" ", "        /"]] } },
         { key: "j2", title: "Review on #25924", poster: { t: "thread", host: "github", title: "Review on jenkinsci/jenkins #25924", end: "Merged",
@@ -241,15 +241,15 @@ const opensource: HungPage = {
           diff: [["@", "@@ -223,6 +223,10 @@ jenkins:"], [" ", "  namespace: \"{{ template \"jenkins.agent.namespace\" . }}\""], [" ", "  restrictedPssSecurityContext: {{ .Values.agent.restrictedPssSecurityContext }}"], [" ", "  serverUrl: \"{{ .Values.kubernetesURL }}\""], ["+", "  {{- with .Values.kubernetesServerCertificate }}"], ["+", "  serverCertificate: |-"], ["+", "    {{- . | trim | nindent 8 }}"], ["+", "  {{- end }}"], [" ", "  addMasterProxyEnvVars: {{ .Values.agent.addMasterProxyEnvVars | default false }}"], [" ", "  credentialsId: \"{{ .Values.credentialsId }}\""], [" ", "  {{- if .Values.agent.enabled }}"]] } },
         { key: "j8", title: "#1854: no agents leaking across clouds", poster: { t: "pr", host: "github", repo: H, base: "main", no: "#1854", title: "Stop additional agents leaking into later additional clouds", label: "fix(jenkins)", tag: "Fixes #1853", by: "timja", commits: 1, files: 4, file: "charts/jenkins/templates/_helpers.tpl", foot: "Approved by timja",
           diff: [["@", "@@ -377,16 +377,16 @@ jenkins:"], [" ", "  {{- range $key, $value := $explicitEmptyValues }}"], [" ", "  {{- $_ := set $additionalAgent $key $value }}"], [" ", "  {{- end }}"], ["-", "  {{- $_ := set $.Values \"agent\" $additionalAgent }}"], ["-", "  {{- include \"jenkins.casc.podTemplate\" $ | nindent 8 }}"], ["+", "  {{- $_ := set $newRoot.Values \"agent\" $additionalAgent }}"], ["+", "  {{- include \"jenkins.casc.podTemplate\" $newRoot | nindent 8 }}"], [" ", "{{- end }}"], [" ", "{{- /* restore .Values.agent */}}"]] } },
-        { key: "j5", title: "Jenkins", poster: { t: "stat", big: "36", label: "pull requests merged", lines: ["Merged by timja, MarkEWaite and mPokornyETM", "Every review comment answered", "Twenty more in review: core, Helm chart, plugins"] } },
+        { key: "j5", title: "Jenkins", poster: { t: "stat", big: "52", label: "pull requests merged", lines: ["Merged by timja, mPokornyETM and dduportal", "Every review comment answered", "Twenty-eight more in review: core, plugins, docs"] } },
       ],
     },
     {
       k: "riscv", name: "RISC-V", em: "International", label: "RISC-V International", kicker: "Pull requests · RISC-V spec & tools",
-      desc: "Twenty-six pull requests merged across RISC-V International's Unified Database, ISA manual, Spike simulator and ISA explorer. They fix CSR definitions, xRET return addresses, Spike's I/O handling and the manual's text.",
+      desc: "Thirty pull requests merged across eight RISC-V International repos, including the Unified Database, ISA manual and Spike simulator, with fixes to CSRs, xRET, Spike's I/O and the manual's text.",
       tags: ["RISC-V ISA", "YAML & IDL", "Ruby", "C++"], bg: "#EFE5CB", fg: "#1B2150", acc: "#2B3A8C",
       items: [
-        { key: "r0", title: "RISC-V International", poster: { t: "cover", repo: "riscv", name: "RISC-V", em: "ISA & tools", lang: "YAML · IDL · Ruby · C++", big: "26", bigLabel: "pull requests merged", lines: ["The RISC-V spec, its manual and its simulator", "Unified DB · ISA manual · Spike · explorer"] } },
+        { key: "r0", title: "RISC-V International", poster: { t: "cover", repo: "riscv", name: "RISC-V", em: "ISA & tools", lang: "YAML · IDL · Ruby · C++", big: "30", bigLabel: "pull requests merged", lines: ["The RISC-V spec, its manual and its simulator", "Unified DB · ISA manual · Spike · explorer"] } },
         { key: "r1", title: "#2803: dcsr parameters under Sdext", poster: { ...RV, t: "pr", no: "#2803", title: "Define DCSR_*_TYPE params under Sdext", label: "fix(data)", tag: "Fixes #2794", commits: 3, files: 7, file: "spec/std/isa/param/DCSR_STEPIE_TYPE.yaml",
           diff: [["@", "@@ -18,6 +16,6 @@"], [" ", "schema:"], [" ", "  type: string"], ["-", "  enum: [read-only-0, read-only-1, rw]"], ["+", "  enum: [read-only-0, rw]"], [" ", "definedBy:"], [" ", "  extension:"], ["-", "    name: Sdtrig"], ["+", "    name: Sdext"]] } },
         { key: "r2", title: "#2808: xRET reads xepc through sw_read", poster: { ...RV, t: "pr", no: "#2808", title: "Read xepc through sw_read on xRET", label: "fix(inst)", tag: "Part of #2637", commits: 1, files: 3, file: "spec/std/isa/inst/S/sret.yaml",
@@ -263,7 +263,7 @@ const opensource: HungPage = {
             ["@", "@@ -59,5 +59,5 @@"], [" ", "  sw_write(csr_value): |"], ["-", "    if (CSR[mstateen1].SE0 == 1'b0){"], ["+", "    if (CSR[mstateen1].SE1 == 1'b0){"], [" ", "      return 0;"], [" ", "    }"], ["-", "    return csr_value.SE0;"], ["+", "    return csr_value.SE1;"]] } },
         { key: "r4", title: "Review on #2803", poster: { t: "thread", host: "github", title: "Review on riscv/riscv-unified-db #2803", end: "Merged",
           msgs: [{ who: "LakshyaBagani", text: "@ThinkOpenly could you review this when you have a chance? It moves the DCSR_*_TYPE params to Sdext for #2794.", me: true }, { who: "ThinkOpenly", text: "Thank you!" }, { who: "LakshyaBagani", text: "Thanks for the quick review @ThinkOpenly.", me: true }] } },
-        { key: "r5", title: "RISC-V International", poster: { t: "stat", big: "26", label: "pull requests merged", lines: ["Merged by aswaterman and ThinkOpenly", "Six maintainers across five repos", "Thirty-two more in review, pointer masking too"] } },
+        { key: "r5", title: "RISC-V International", poster: { t: "stat", big: "30", label: "pull requests merged", lines: ["Merged by aswaterman and ThinkOpenly", "Eight maintainers across eight repos", "Twenty-nine more in review, pointer masking too"] } },
       ],
     },
     {

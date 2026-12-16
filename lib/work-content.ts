@@ -241,15 +241,15 @@ const opensource: HungPage = {
           diff: [["@", "@@ -223,6 +223,10 @@ jenkins:"], [" ", "  namespace: \"{{ template \"jenkins.agent.namespace\" . }}\""], [" ", "  restrictedPssSecurityContext: {{ .Values.agent.restrictedPssSecurityContext }}"], [" ", "  serverUrl: \"{{ .Values.kubernetesURL }}\""], ["+", "  {{- with .Values.kubernetesServerCertificate }}"], ["+", "  serverCertificate: |-"], ["+", "    {{- . | trim | nindent 8 }}"], ["+", "  {{- end }}"], [" ", "  addMasterProxyEnvVars: {{ .Values.agent.addMasterProxyEnvVars | default false }}"], [" ", "  credentialsId: \"{{ .Values.credentialsId }}\""], [" ", "  {{- if .Values.agent.enabled }}"]] } },
         { key: "j8", title: "#1854: no agents leaking across clouds", poster: { t: "pr", host: "github", repo: H, base: "main", no: "#1854", title: "Stop additional agents leaking into later additional clouds", label: "fix(jenkins)", tag: "Fixes #1853", by: "timja", commits: 1, files: 4, file: "charts/jenkins/templates/_helpers.tpl", foot: "Approved by timja",
           diff: [["@", "@@ -377,16 +377,16 @@ jenkins:"], [" ", "  {{- range $key, $value := $explicitEmptyValues }}"], [" ", "  {{- $_ := set $additionalAgent $key $value }}"], [" ", "  {{- end }}"], ["-", "  {{- $_ := set $.Values \"agent\" $additionalAgent }}"], ["-", "  {{- include \"jenkins.casc.podTemplate\" $ | nindent 8 }}"], ["+", "  {{- $_ := set $newRoot.Values \"agent\" $additionalAgent }}"], ["+", "  {{- include \"jenkins.casc.podTemplate\" $newRoot | nindent 8 }}"], [" ", "{{- end }}"], [" ", "{{- /* restore .Values.agent */}}"]] } },
-        { key: "j5", title: "Jenkins", poster: { t: "stat", big: "52", label: "pull requests merged", lines: ["Merged by timja, mPokornyETM and dduportal", "Every review comment answered", "Twenty-eight more in review: core, plugins, docs"] } },
+        { key: "j5", title: "Jenkins", poster: { t: "stat", big: "52", label: "pull requests merged", lines: ["Merged by timja, mPokornyETM and dduportal", "Every review comment answered", "Forty-three more in review: core, plugins, docs"] } },
       ],
     },
     {
       k: "riscv", name: "RISC-V", em: "International", label: "RISC-V International", kicker: "Pull requests · RISC-V spec & tools",
-      desc: "Thirty pull requests merged across eight RISC-V International repos, including the Unified Database, ISA manual and Spike simulator, with fixes to CSRs, xRET, Spike's I/O and the manual's text.",
+      desc: "Forty-one pull requests merged across nine RISC-V International repos, including the Unified Database, ISA manual and Spike simulator, with fixes to CSRs, xRET, Spike's I/O and the manual's text.",
       tags: ["RISC-V ISA", "YAML & IDL", "Ruby", "C++"], bg: "#EFE5CB", fg: "#1B2150", acc: "#2B3A8C",
       items: [
-        { key: "r0", title: "RISC-V International", poster: { t: "cover", repo: "riscv", name: "RISC-V", em: "ISA & tools", lang: "YAML · IDL · Ruby · C++", big: "30", bigLabel: "pull requests merged", lines: ["The RISC-V spec, its manual and its simulator", "Unified DB · ISA manual · Spike · explorer"] } },
+        { key: "r0", title: "RISC-V International", poster: { t: "cover", repo: "riscv", name: "RISC-V", em: "ISA & tools", lang: "YAML · IDL · Ruby · C++", big: "41", bigLabel: "pull requests merged", lines: ["The RISC-V spec, its manual and its simulator", "Unified DB · ISA manual · Spike · explorer"] } },
         { key: "r1", title: "#2803: dcsr parameters under Sdext", poster: { ...RV, t: "pr", no: "#2803", title: "Define DCSR_*_TYPE params under Sdext", label: "fix(data)", tag: "Fixes #2794", commits: 3, files: 7, file: "spec/std/isa/param/DCSR_STEPIE_TYPE.yaml",
           diff: [["@", "@@ -18,6 +16,6 @@"], [" ", "schema:"], [" ", "  type: string"], ["-", "  enum: [read-only-0, read-only-1, rw]"], ["+", "  enum: [read-only-0, rw]"], [" ", "definedBy:"], [" ", "  extension:"], ["-", "    name: Sdtrig"], ["+", "    name: Sdext"]] } },
         { key: "r2", title: "#2808: xRET reads xepc through sw_read", poster: { ...RV, t: "pr", no: "#2808", title: "Read xepc through sw_read on xRET", label: "fix(inst)", tag: "Part of #2637", commits: 1, files: 3, file: "spec/std/isa/inst/S/sret.yaml",
@@ -263,7 +263,7 @@ const opensource: HungPage = {
             ["@", "@@ -59,5 +59,5 @@"], [" ", "  sw_write(csr_value): |"], ["-", "    if (CSR[mstateen1].SE0 == 1'b0){"], ["+", "    if (CSR[mstateen1].SE1 == 1'b0){"], [" ", "      return 0;"], [" ", "    }"], ["-", "    return csr_value.SE0;"], ["+", "    return csr_value.SE1;"]] } },
         { key: "r4", title: "Review on #2803", poster: { t: "thread", host: "github", title: "Review on riscv/riscv-unified-db #2803", end: "Merged",
           msgs: [{ who: "LakshyaBagani", text: "@ThinkOpenly could you review this when you have a chance? It moves the DCSR_*_TYPE params to Sdext for #2794.", me: true }, { who: "ThinkOpenly", text: "Thank you!" }, { who: "LakshyaBagani", text: "Thanks for the quick review @ThinkOpenly.", me: true }] } },
-        { key: "r5", title: "RISC-V International", poster: { t: "stat", big: "30", label: "pull requests merged", lines: ["Merged by aswaterman and ThinkOpenly", "Eight maintainers across eight repos", "Twenty-nine more in review, pointer masking too"] } },
+        { key: "r5", title: "RISC-V International", poster: { t: "stat", big: "41", label: "pull requests merged", lines: ["Merged by aswaterman and ThinkOpenly", "Nine maintainers across nine repos", "Eighteen more in review, pointer masking too"] } },
       ],
     },
     {
